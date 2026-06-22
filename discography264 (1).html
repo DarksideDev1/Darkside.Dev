@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discography264 — Roblox Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #0a0a0f;
+    --surface:  #12111a;
+    --card:     #1a1826;
+    --border:   #2a2540;
+    --purple:   #9b5de5;
+    --purple-l: #c77dff;
+    --purple-d: #5a189a;
+    --glow:     rgba(155,93,229,0.35);
+    --text:     #e8e0f5;
+    --muted:    #7b6f99;
+    --white:    #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--purple-l);
+    letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--muted); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--purple-l); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 7rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  /* ambient glow background */
+  #home::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(155,93,229,.18) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  /* grid lines */
+  #home::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(155,93,229,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(155,93,229,.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--purple);
+    border: 1px solid var(--purple-d);
+    background: rgba(155,93,229,0.08);
+    border-radius: 99px;
+    padding: .35rem 1rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: .06em;
+    display: inline-block;
+    position: relative; z-index: 1;
+  }
+
+  h1.hero-name {
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    position: relative; z-index: 1;
+    background: linear-gradient(135deg, #fff 30%, var(--purple-l) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-tagline {
+    margin-top: 1rem;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--muted);
+    font-weight: 400;
+    position: relative; z-index: 1;
+  }
+  .hero-tagline strong { color: var(--purple-l); font-weight: 600; }
+
+  .hero-desc {
+    max-width: 600px;
+    margin: 1.8rem auto 0;
+    font-size: 1rem;
+    color: #a89dc0;
+    line-height: 1.75;
+    position: relative; z-index: 1;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .btn {
+    padding: .75rem 1.75rem;
+    border-radius: 8px;
+    font-family: inherit; font-size: .95rem; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: all .2s;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--purple);
+    color: #fff;
+    box-shadow: 0 0 24px var(--glow);
+  }
+  .btn-primary:hover {
+    background: var(--purple-l);
+    box-shadow: 0 0 36px rgba(199,125,255,.5);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover {
+    border-color: var(--purple);
+    color: var(--purple-l);
+    transform: translateY(-2px);
+  }
+
+  /* ── SECTION WRAPPER ── */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--purple);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: .6rem;
+  }
+  h2.section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 auto;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+  }
+  .about-text p { color: #a89dc0; line-height: 1.8; margin-bottom: 1rem; }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .stat-card:hover {
+    border-color: var(--purple-d);
+    box-shadow: 0 0 20px rgba(155,93,229,.15);
+  }
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--purple-l);
+    display: block;
+  }
+  .stat-lbl { font-size: .8rem; color: var(--muted); margin-top: .25rem; }
+
+  /* ── GAMES ── */
+  #works { background: var(--surface); border-radius: 0; }
+  #works-inner { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+
+  .game-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr; 
+    transition: border-color .25s, transform .25s, box-shadow .25s;
+  }
+  .game-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(155,93,229,.2);
+  }
+  .game-img {
+    position: relative;
+    min-height: 260px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .game-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .game-img-label {
+    position: absolute; bottom: 12px; right: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    background: rgba(155,93,229,.8);
+    color: #fff;
+    padding: .2rem .6rem; border-radius: 4px;
+  }
+
+  .game-info { padding: 2rem; display: flex; flex-direction: column; justify-content: center; }
+  .game-platform {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem; color: var(--purple); letter-spacing: .1em;
+    text-transform: uppercase; margin-bottom: .5rem;
+  }
+  .game-title {
+    font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em;
+    color: var(--white); margin-bottom: .75rem;
+  }
+  .game-desc { color: #a89dc0; font-size: .95rem; line-height: 1.7; margin-bottom: 1.5rem; }
+  .game-meta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .meta-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem;
+    background: rgba(155,93,229,.12);
+    border: 1px solid var(--purple-d);
+    color: var(--purple-l);
+    padding: .3rem .75rem; border-radius: 99px;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+  .skill-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .skill-item:hover {
+    border-color: var(--purple-d);
+    box-shadow: 0 0 20px rgba(155,93,229,.12);
+  }
+  .skill-icon {
+    width: 40px; height: 40px;
+    background: rgba(155,93,229,.12);
+    border: 1px solid var(--purple-d);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .skill-name { font-weight: 600; font-size: .95rem; margin-bottom: .25rem; }
+  .skill-note { font-size: .8rem; color: var(--muted); }
+  .skill-bar-wrap { height: 4px; background: var(--border); border-radius: 99px; margin-top: .6rem; }
+  .skill-bar { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--purple-d), var(--purple-l)); }
+
+  /* ── CONTACT ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    display: flex; align-items: center; gap: 1.25rem;
+    text-decoration: none; color: var(--text);
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .contact-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(155,93,229,.2);
+  }
+  .contact-icon {
+    width: 50px; height: 50px; border-radius: 12px;
+    background: rgba(155,93,229,.12);
+    border: 1px solid var(--purple-d);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .contact-label { font-weight: 600; font-size: 1rem; }
+  .contact-hint { font-size: .82rem; color: var(--muted); margin-top: .15rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2.5rem;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem;
+    color: var(--muted);
+  }
+  footer span { color: var(--purple); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp .7s ease both; }
+  .delay-1 { animation-delay: .1s; }
+  .delay-2 { animation-delay: .2s; }
+  .delay-3 { animation-delay: .35s; }
+
+  @keyframes pulse-glow {
+    0%,100% { box-shadow: 0 0 20px var(--glow); }
+    50%      { box-shadow: 0 0 40px rgba(155,93,229,.55); }
+  }
+  .btn-primary { animation: pulse-glow 3s ease-in-out infinite; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:768px){
+    .about-grid, .game-card, .contact-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .game-img { min-height: 200px; }
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1rem; }
+  }
+  @media(max-width:480px){
+    .nav-links { display: none; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Disco<span>graphy</span>264</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">เกี่ยวกับ</a></li>
+    <li><a href="#works">ผลงาน</a></li>
+    <li><a href="#skills">ทักษะ</a></li>
+    <li><a href="#contact">ติดต่อ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="home">
+  <div class="hero-badge fade-up">🎮 Roblox Creator &amp; Game Developer</div>
+  <h1 class="hero-name fade-up delay-1">Discography264</h1>
+  <p class="hero-tagline fade-up delay-2"><strong>Game Developer</strong> และ <strong>Roblox Creator</strong></p>
+  <p class="hero-desc fade-up delay-3">
+    สวัสดีครับ ผม Discography264 เป็นผู้พัฒนาเกมบน Roblox ที่ชอบสร้างระบบ Roleplay
+    และทดลองทำฟีเจอร์ใหม่ ๆ ใน Roblox Studio ปัจจุบันกำลังพัฒนาหลายโปรเจกต์
+    เพื่อเพิ่มประสบการณ์การเล่นให้ผู้เล่นทุกคน
+  </p>
+  <div class="hero-cta fade-up delay-3">
+    <a href="#works" class="btn btn-primary">ดูผลงาน</a>
+    <a href="#contact" class="btn btn-ghost">ติดต่อฉัน</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// เกี่ยวกับฉัน</div>
+  <h2 class="section-title">ผมคือใคร?</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem;">
+        <img src="https://tr.rbxcdn.com/30DAY-Avatar-3E81FF702C14E9EFEA9049F7197F09CE-Png/352/352/Avatar/Png/noFilter"
+             alt="Discography264 Avatar"
+             style="width:110px;height:110px;border-radius:16px;border:2px solid var(--purple-d);box-shadow:0 0 24px var(--glow);object-fit:cover;flex-shrink:0;">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem;">Roblox Avatar</div>
+          <div style="font-size:1.1rem;font-weight:700;color:var(--white);">Discography264</div>
+          <div style="font-size:.85rem;color:var(--muted);margin-top:.2rem;">Game Developer · Creator</div>
+        </div>
+      </div>
+      <p>ผมเป็น Game Developer ที่หลงรักการสร้างโลกเสมือนจริงบน Roblox ตั้งแต่เริ่มต้นจากความอยากรู้อยากลองจนกลายเป็นงานที่ทำด้วยใจ</p>
+      <p>ชอบสร้างเกมเป็นงานส่วนตัว โดยเฉพาะระบบ Roleplay ที่ซับซ้อน และการทดลองฟีเจอร์ใหม่ ๆ ที่ไม่เคยมีใครทำมาก่อนใน Roblox Studio</p>
+      <p>เริ่มต้นเส้นทางนี้มาแล้ว 2 ปี และยังไม่หยุดพัฒนาตัวเอง 💜</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <span class="stat-num">2+</span>
+        <div class="stat-lbl">ปีที่สร้างเกม</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">1.4K</span>
+        <div class="stat-lbl">Total Visits</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">4</span>
+        <div class="stat-lbl">ทักษะหลัก</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">∞</span>
+        <div class="stat-lbl">ความสนุกสนาน</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WORKS -->
+<div id="works" style="background:var(--surface);">
+<div id="works-inner">
+  <div class="section-label">// ผลงาน</div>
+  <h2 class="section-title">เกมที่สร้าง</h2>
+
+  <div class="game-card">
+    <div class="game-img">
+      <img src="https://tr.rbxcdn.com/180DAY-7dcc389a90f7272190a80892cf5f858a/500/280/Image/Jpeg/noFilter" alt="Thai Army Diary">
+      <span class="game-img-label">Roblox</span>
+    </div>
+    <div class="game-info">
+      <div class="game-platform">Roblox Studio · Roleplay</div>
+      <div class="game-title">[ 🎙️ ] บันทึกทหารไทย</div>
+      <p class="game-desc">เกม Roleplay สัญชาติไทย ที่จำลองชีวิตทหารแบบสมจริง พร้อมระบบ Promotion, Missions และ Real Roleplay System ที่ผมออกแบบเองทุกส่วน</p>
+      <div class="game-meta" style="margin-bottom:1.25rem;">
+        <span class="meta-pill">👁 1.4K Visits</span>
+        <span class="meta-pill">🎮 Roleplay</span>
+        <span class="meta-pill">🇹🇭 ไทย</span>
+      </div>
+      <a href="https://www.roblox.com/games/94579456447878/unnamed" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-block;text-align:center;width:fit-content;">▶ เล่นเกม</a>
+    </div>
+  </div>
+
+  <!-- Community Group -->
+  <div style="margin-top:1.5rem;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;transition:border-color .2s,box-shadow .2s;" onmouseover="this.style.borderColor='var(--purple)';this.style.boxShadow='0 8px 30px rgba(155,93,229,.2)'" onmouseout="this.style.borderColor='var(--border)';this.style.boxShadow='none'">
+    <div style="width:60px;height:60px;border-radius:12px;background:rgba(155,93,229,.12);border:1px solid var(--purple-d);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;">👥</div>
+    <div style="flex:1;min-width:200px;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem;">Roblox Community</div>
+      <div style="font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:.3rem;">Discography264 Community Studio</div>
+      <div style="font-size:.85rem;color:var(--muted);">กลุ่มชุมชนสำหรับแฟน ๆ และนักพัฒนาที่ติดตามผลงาน</div>
+    </div>
+    <a href="https://www.roblox.com/communities/36071785/Discography264-Community-Studio" target="_blank" rel="noopener" class="btn btn-ghost" style="flex-shrink:0;">เข้าร่วมกลุ่ม →</a>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// ทักษะ</div>
+  <h2 class="section-title">สิ่งที่ทำได้</h2>
+  <div class="skills-grid">
+    <div class="skill-item">
+      <div class="skill-icon">🏗️</div>
+      <div style="flex:1">
+        <div class="skill-name">Roblox Studio</div>
+        <div class="skill-note">เครื่องมือหลักในการสร้างเกม</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div>
+      </div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🌙</div>
+      <div style="flex:1">
+        <div class="skill-name">Lua Scripting</div>
+        <div class="skill-note">เขียนสคริปต์และระบบต่าง ๆ</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div>
+      </div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🎨</div>
+      <div style="flex:1">
+        <div class="skill-name">UI Design</div>
+        <div class="skill-note">ออกแบบ Interface ในเกม</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div>
+      </div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">🧱</div>
+      <div style="flex:1">
+        <div class="skill-name">Building</div>
+        <div class="skill-note">สร้างโลกและสภาพแวดล้อม</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">// ติดต่อ</div>
+  <h2 class="section-title">มาคุยกัน</h2>
+  <div class="contact-grid">
+    <a class="contact-card" href="https://www.roblox.com/users/2529140265/profile" target="_blank" rel="noopener">
+      <div class="contact-icon">🎮</div>
+      <div>
+        <div class="contact-label">Roblox Profile</div>
+        <div class="contact-hint">Discography264</div>
+      </div>
+    </a>
+    <a class="contact-card" href="https://www.roblox.com/communities/36071785/Discography264-Community-Studio" target="_blank" rel="noopener">
+      <div class="contact-icon">👥</div>
+      <div>
+        <div class="contact-label">Community Studio</div>
+        <div class="contact-hint">กลุ่ม Roblox ของฉัน</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  made with 💜 by <span>Discography264</span> · Roblox Creator
+</footer>
+
+</body>
+</html>
